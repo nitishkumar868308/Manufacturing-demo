@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Tailwind v4 custom dark variant */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* Industrial Manufacturing Theme */
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark theme is the default */
+:root {
+  color-scheme: dark;
+
+  --background: #111c2b;
+  --surface: #182536;
+  --surface-secondary: #202f40;
+  --foreground: #f1f4f6;
+  --muted: #84919f;
+  --border: #354354;
+  --primary: #283747;
+  --primary-hover: #35485c;
+  --accent: #e58a32;
+  --accent-hover: #f09a43;
+}
+
+/* Optional light theme */
+:root.light {
+  color-scheme: light;
+
+  --background: #f1f4f6;
+  --surface: #ffffff;
+  --surface-secondary: #e7edf1;
+  --foreground: #182433;
+  --muted: #687786;
+  --border: #d5dde4;
+  --primary: #283747;
+  --primary-hover: #35485c;
+  --accent: #d97824;
+  --accent-hover: #c5681b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #e58a32;
+  color: #111c2b;
+}
+
+:focus-visible {
+  outline: 2px solid #e58a32;
+  outline-offset: 3px;
 }
